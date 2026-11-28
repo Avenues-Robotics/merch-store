@@ -22,6 +22,14 @@
     ]
   },
 
+  "sections": [
+    { "id": "ar",   "title": "Avenues Robotics Shirts and Hoodies" },
+    { "id": "team", "title": "Team Shirts", "teamFilter": true },
+    { "id": "hats", "title": "Hats",
+      "text": "Hats are coming soon! Help us choose which ones to add to the store.",
+      "link": { "label": "Vote in the hat survey", "href": "hat_survey/" } }
+  ],
+
   "sizeSets": {
     "tee": ["Youth S", "Youth M", "Youth L", "Adult XS", "Adult S", "Adult M", "Adult L", "Adult XL", "Adult 2XL", "Adult 3XL"],
     "hoodie": ["Youth S", "Youth M", "Youth L", "Adult S", "Adult M", "Adult L", "Adult XL", "Adult 2XL", "Adult 3XL"]
@@ -30,6 +38,7 @@
   "products": [
     {
       "id": "hoodie",
+      "section": "ar",
       "name": "Avenues Robotics Hoodie",
       "team": "All teams",
       "number": "",
@@ -42,6 +51,7 @@
     },
     {
       "id": "ar-tee",
+      "section": "ar",
       "name": "Avenues Robotics T-shirt",
       "filterLabel": "AR T-shirt",
       "team": "All teams",
@@ -55,6 +65,7 @@
     },
     {
       "id": "ruckus-tee",
+      "section": "team",
       "name": "Ruckus T-shirt",
       "team": "Ruckus",
       "number": "14712",
@@ -67,6 +78,7 @@
     },
     {
       "id": "tritonics-tee",
+      "section": "team",
       "name": "Tritonics T-shirt",
       "team": "Tritonics",
       "number": "17253",
@@ -79,6 +91,7 @@
     },
     {
       "id": "lovelace-tee",
+      "section": "team",
       "name": "Lovelace T-shirt",
       "team": "Lovelace",
       "number": "20701",
@@ -91,6 +104,7 @@
     },
     {
       "id": "hephaestech-tee",
+      "section": "team",
       "name": "Hephaestech T-shirt",
       "team": "Hephaestech",
       "number": "24416",
@@ -103,6 +117,7 @@
     },
     {
       "id": "tictactech-tee",
+      "section": "team",
       "name": "Tic Tac Tech T-shirt",
       "team": "Tic Tac Tech",
       "number": "32706",
@@ -115,6 +130,7 @@
     },
     {
       "id": "kinetics-tee",
+      "section": "team",
       "name": "KINET!CS T-shirt",
       "team": "KINET!CS",
       "number": "39047",
@@ -127,6 +143,7 @@
     },
     {
       "id": "abracadabra-tee",
+      "section": "team",
       "name": "Abracadabra T-shirt",
       "team": "Abracadabra",
       "number": "39048",

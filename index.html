@@ -58,14 +58,23 @@ a{color:inherit}
 .preview-banner .dot{flex:none;width:10px;height:10px;border-radius:50%;background:#f3c53a;box-shadow:0 0 0 4px rgba(243,197,58,.2)}
 
 /* ---------- filters ---------- */
-.filters{max-width:1200px;margin:0 auto;padding:24px 20px 8px;display:flex;gap:8px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c,#fff)}
 .chip:hover{color:var(--text);border-color:#444a56}
 .chip[aria-pressed="true"]{background:var(--text);color:#000;border-color:var(--text)}
 
 /* ---------- grid ---------- */
-.grid{max-width:1200px;margin:0 auto;padding:12px 20px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+/* ---------- shop sections ---------- */
+.shop{max-width:1200px;margin:0 auto;padding:8px 20px 80px}
+.shop-section{margin-top:40px}
+.shop-section > h2{font:700 clamp(22px,3vw,30px)/1.1 var(--head);margin:0 0 16px;letter-spacing:.03em;text-transform:uppercase}
+.hat-cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px 20px}
+.hat-cta::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--rainbow)}
+.hat-cta p{margin:0;color:var(--muted);max-width:620px}
+.hat-cta a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;border-radius:10px;padding:14px 20px;background:#fff;color:#000;font:700 15px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.hat-cta a:hover{filter:brightness(.92)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;position:relative}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c);z-index:2}
 .media{position:relative;background:#fff;aspect-ratio:1/1}
@@ -78,7 +87,7 @@ a{color:inherit}
 .flip button[aria-pressed="true"]{background:#fff;color:#000}
 .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
 .title{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.title h2{font:700 20px/1.15 var(--head);margin:0;letter-spacing:.01em}
+.title h3{font:700 20px/1.15 var(--head);margin:0;letter-spacing:.01em}
 .price{font:600 18px/1 var(--head);white-space:nowrap}
 .meta{font-size:13px;color:var(--muted);margin-top:-8px}
 .meta b{color:var(--c);font-weight:600}
@@ -158,10 +167,13 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
   .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
   .filters::-webkit-scrollbar{display:none}
   .chip{flex:none}
-  .grid{grid-template-columns:1fr 1fr;gap:12px;padding-left:12px;padding-right:12px}
+  .shop{padding-left:12px;padding-right:12px}
+  .shop-section{margin-top:32px}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .hat-cta a{width:100%;justify-content:center}
   .body{padding:12px}
   .title{flex-direction:column;gap:4px}
-  .title h2{font-size:17px}
+  .title h3{font-size:17px}
   .row{flex-direction:column}
   .stepper{justify-content:space-between}
 }
@@ -188,7 +200,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
 
 <section class="hero">
   <div>
-    <h1>Team Shirts &amp; Hoodies</h1>
+    <h1>Avenues Robotics Store</h1>
     <p>Add as many sizes and items as you like to your cart, then check out with your contact info. <span id="billingNote"></span></p>
   </div>
   <div class="notice" id="statusBox" role="status">
@@ -197,8 +209,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
   </div>
 </section>
 
-<nav class="filters" id="filters" aria-label="Filter by team"></nav>
-<main class="grid" id="grid" aria-live="polite"></main>
+<main class="shop" id="grid"></main>
 
 <footer class="site" id="siteFooter">Avenues Robotics · FIRST Tech Challenge</footer>
 
@@ -276,22 +287,55 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
   }
 
   // ---------- filters + grid ----------
+  // Which section a product belongs to. Products without "section" go by whether they have a team number.
+  const sectionOf = p => p.section || (p.number ? 'team' : 'ar');
+  const SECTIONS_DEFAULT = [{id:'ar', title:'Avenues Robotics Shirts and Hoodies'}, {id:'team', title:'Team Shirts', teamFilter:true}];
+
+  // Build the page sections once; product cards are filled in by renderGrid().
+  function renderShop(){
+    const sections = store.sections || SECTIONS_DEFAULT;
+    $('#grid').innerHTML = sections.map(sec => {
+      const head = `<h2 id="sec-${esc(sec.id)}">${esc(sec.title)}</h2>`;
+      if (sec.link) {
+        return `<section class="shop-section" aria-labelledby="sec-${esc(sec.id)}">${head}
+          <div class="hat-cta"><p>${esc(sec.text || '')}</p><a href="${esc(sec.link.href)}">${esc(sec.link.label)} <span aria-hidden="true">→</span></a></div>
+        </section>`;
+      }
+      if (!store.products.some(p => sectionOf(p) === sec.id)) return '';
+      return `<section class="shop-section" aria-labelledby="sec-${esc(sec.id)}">${head}
+        ${sec.teamFilter ? `<nav class="filters" data-filters aria-label="Filter by team"></nav>` : ''}
+        <div class="grid" data-section="${esc(sec.id)}" data-filtered="${sec.teamFilter ? 1 : 0}" aria-live="polite"></div>
+      </section>`;
+    }).join('');
+  }
+
+  // Team filter chips (only in a section with teamFilter: true).
   function renderFilters(){
-    const list = store.products;
-    const chips = [{key:'all', label:'All', c:'#fff'}];
-    list.forEach(p => chips.push({key:p.id, label: p.filterLabel || (p.id === 'hoodie' ? 'Hoodie' : p.team), c: p.color === 'rainbow' ? '#fff' : p.color}));
-    $('#filters').innerHTML = chips.map(ch =>
+    const nav = document.querySelector('[data-filters]'); if (!nav) return;
+    const secId = nav.parentElement.querySelector('.grid').dataset.section;
+    const chips = [{key:'all', label:'All teams', c:'#fff'}];
+    store.products.filter(p => sectionOf(p) === secId)
+      .forEach(p => chips.push({key:p.id, label: p.filterLabel || p.team, c: p.color === 'rainbow' ? '#fff' : p.color}));
+    nav.innerHTML = chips.map(ch =>
       `<button class="chip" data-f="${esc(ch.key)}" aria-pressed="${filter===ch.key}" style="--c:${esc(ch.c)}"><i></i>${esc(ch.label)}</button>`).join('');
   }
-  $('#filters').addEventListener('click', e => {
+  $('#grid').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
-    filter = b.dataset.f; renderFilters(); renderGrid();
+    filter = b.dataset.f; renderFilters(); renderGrid('filtered');
   });
 
-  function renderGrid(){
-    const open = isOpen();
-    const list = store.products.filter(p => filter === 'all' || p.id === filter);
-    $('#grid').innerHTML = list.map(p => {
+  // Fill each section's grid. only='filtered' re-renders just the filterable section (keeps the others' state).
+  function renderGrid(only){
+    document.querySelectorAll('#grid .grid').forEach(g => {
+      const filtered = g.dataset.filtered === '1';
+      if (only === 'filtered' && !filtered) return;
+      const list = store.products.filter(p => sectionOf(p) === g.dataset.section && (!filtered || filter === 'all' || p.id === filter));
+      g.innerHTML = list.map(cardHTML).join('');
+    });
+  }
+
+  function cardHTML(p){
+      const open = isOpen();
       const sizes = store.sizeSets[p.sizeSet] || [];
       const c = p.color === 'rainbow' ? '#ffffff' : p.color;
       const ups = Object.entries(p.upcharge || {}).filter(([,v]) => Number(v) > 0);
@@ -305,7 +349,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
           </div>
         </div>
         <div class="body">
-          <div class="title"><h2>${esc(p.name)}</h2><span class="price">${money(Number(p.price))}</span></div>
+          <div class="title"><h3>${esc(p.name)}</h3><span class="price">${money(Number(p.price))}</span></div>
           <div class="meta">${p.number ? `<b>Team ${esc(p.number)}</b> · ${esc(p.team)}` : `All seven teams`}</div>
           ${ups.length && !store.settings.pricesTBD ? `<div class="size-hint">${ups.map(([s,v]) => `${esc(s)} +${money(Number(v))}`).join(' · ')}</div>` : ''}
           <div class="row">
@@ -323,7 +367,6 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
           <button class="add" type="button" ${open ? '' : 'disabled'}>${open ? 'Add to cart' : isPreview() ? 'Coming soon' : 'Ordering closed'}</button>
         </div>
       </article>`;
-    }).join('');
   }
 
   const clampQty = v => Math.max(1, Math.min(store.settings.maxQtyPerLine || 20, parseInt(v, 10) || 1));
@@ -569,7 +612,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
     store.settings = Object.assign({maxQtyPerLine:20, teams:[]}, store.settings);
     store.products.forEach(p => products[p.id] = p);
     cart = load(CART_KEY) || []; cleanCart();
-    renderStatus(); renderFilters(); renderGrid(); renderCount();
+    renderStatus(); renderShop(); renderFilters(); renderGrid(); renderCount();
     if (store.settings.storeName) document.title = store.settings.storeName;
   }).catch(() => {
     $('#grid').outerHTML = `<div class="load-err">The store couldn't load. Please refresh the page.<br><small>(If you're testing locally, run a local web server; opening the file directly won't load store.json.)</small></div>`;

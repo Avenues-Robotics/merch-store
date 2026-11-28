@@ -16,6 +16,7 @@ product_img/        your original artwork (not published; see .gitignore)
 ## 1. Edit `store.json`
 
 - **price**: the price for each product. **upcharge** adds extra for certain sizes, for example `{ "Adult 2XL": 2, "Adult 3XL": 4 }`.
+- **sections**: the headings on the page, in order. Each product's **section** (`ar` or `team`) decides which heading it appears under. The section with `"teamFilter": true` gets the team filter buttons. A section with a `link` shows a short message and a button instead of products; the Hats section uses this to link to the hat survey.
 - **filterLabel** (optional): the product's name on the filter buttons above the grid. Without it, the button shows the team name.
 - **sizeSets**: the sizes offered for shirts (`tee`) and the hoodie (`hoodie`).
 - **orderDeadline**: for example `"2026-12-12T23:59:00-05:00"`. Leave it `""` for no deadline. Once the deadline passes, the page closes ordering automatically.
