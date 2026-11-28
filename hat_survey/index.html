@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Avenues Robotics Hat Survey</title>
+<meta name="description" content="Vote for up to 5 hats you'd like to see in the Avenues Robotics team store.">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0b0e; --panel:#14161b; --panel-2:#1b1e25; --line:#2a2e37;
+  --text:#f2f3f5; --muted:#9aa0ab;
+  --ok:#22b34b; --err:#ff5a5a;
+  --radius:14px;
+  --rainbow:linear-gradient(90deg,#22b34b,#1ea7ec,#ff3fa4,#ff7a1a,#ffd91a,#ff3b3b,#b04de0);
+  --head:'Chakra Petch',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --footer-h:84px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+html{scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font:16px/1.5 var(--body);-webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--footer-h) + env(safe-area-inset-bottom) + 24px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* ---------- header ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(10,11,14,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.topbar::after{content:"";display:block;height:3px;background:var(--rainbow)}
+.topbar-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.brand img{height:40px;width:auto;display:block}
+.brand span{font:600 15px/1.1 var(--head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-left:1px solid var(--line);padding-left:12px;white-space:nowrap}
+
+/* ---------- hero ---------- */
+.hero{padding-top:40px;padding-bottom:8px}
+.hero h1{font:700 clamp(30px,5vw,52px)/1.02 var(--head);margin:0 0 12px;letter-spacing:.01em;text-transform:uppercase}
+.hero p{margin:0;color:var(--muted)}
+.hero p b{color:var(--text)}
+.banner{margin-top:16px}
+.banner div{border-radius:10px;padding:8px 14px;font-size:14px}
+.banner.demo div{border:1px dashed #6b5a1a;background:#1d1a0d;color:#f3d77a}
+.banner.closed div{border:1px solid #5a2626;background:#1d0f0f;color:#ffb3b3}
+.banner.again div{border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+
+/* ---------- about-you panel ---------- */
+.about{margin-top:28px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.about h2,.group h2{font:700 20px/1.1 var(--head);margin:0;text-transform:uppercase;letter-spacing:.04em}
+.fields{display:grid;grid-template-columns:1fr;gap:18px;margin-top:16px}
+.fields .text{max-width:420px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0;border:0;margin:0;padding:0}
+.field.full{grid-column:1/-1}
+.field > label,.field legend{font-size:13px;color:var(--muted);font-weight:500;padding:0}
+.req{color:var(--err)}
+.text{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
+.text.invalid{border-color:var(--err)}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.choice span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel-2);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--muted);transition:background .15s,color .15s,border-color .15s}
+.choice span i{width:10px;height:10px;border-radius:50%;background:var(--c,#fff)}
+.choice:hover span{color:var(--text);border-color:#444a56}
+.choice input:checked + span{background:var(--text);color:#000;border-color:var(--text);font-weight:600}
+.choice input:focus-visible + span{outline:2px solid #fff;outline-offset:2px}
+.choices.invalid .choice span{border-color:var(--err)}
+.err-msg{color:var(--err);font-size:13px;min-height:0}
+.err-msg:empty{display:none}
+
+/* ---------- hat groups ---------- */
+.group{margin-top:36px}
+.group-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.group-head p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.grid.wide{grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr))}
+
+.hat{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:border-color .15s,box-shadow .15s,opacity .15s}
+.hat > input{position:absolute;opacity:0;width:1px;height:1px}
+.hat > label{display:flex;flex-direction:column;height:100%;cursor:pointer}
+.hat:hover{border-color:#444a56}
+.hat.on{border-color:#fff;box-shadow:0 0 0 2px #fff}
+.hat.on::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--rainbow);z-index:2}
+.hat.maxed{opacity:.55}
+.hat.maxed > label{cursor:not-allowed}
+.hat:has(> input:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.media{position:relative;background:#fff;aspect-ratio:4/3}
+.wide .media{aspect-ratio:7/2}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:8px}
+.num{position:absolute;left:10px;top:10px;z-index:1;font:700 12px/1 var(--head);letter-spacing:.06em;background:rgba(10,11,14,.82);color:#fff;border-radius:999px;padding:6px 9px}
+.tick{position:absolute;right:10px;top:10px;z-index:1;width:30px;height:30px;border-radius:50%;border:2px solid #b9bec7;background:rgba(255,255,255,.9);display:grid;place-items:center;transition:all .15s}
+.tick svg{width:16px;height:16px;opacity:0}
+.hat.on .tick{background:#0a0b0e;border-color:#0a0b0e}
+.hat.on .tick svg{opacity:1}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:2px}
+.info h3{font:700 16px/1.2 var(--head);margin:0;letter-spacing:.01em}
+.info span{font-size:13px;color:var(--muted)}
+.zoom{position:absolute;right:10px;bottom:10px;z-index:3;border:0;width:34px;height:34px;border-radius:50%;background:rgba(10,11,14,.82);color:#fff;display:grid;place-items:center}
+.zoom:hover{background:#000}
+.zoom svg{width:17px;height:17px}
+
+/* ---------- lightbox ---------- */
+dialog.lightbox{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:var(--text);padding:0;width:min(1100px,94vw);max-height:92vh}
+dialog.lightbox::backdrop{background:rgba(0,0,0,.75)}
+.lb-img{background:#fff;display:flex;justify-content:center}
+.lb-img img{max-width:100%;max-height:70vh;object-fit:contain;display:block}
+.lb-bar{display:flex;align-items:center;gap:14px;padding:14px 16px;flex-wrap:wrap}
+.lb-bar h3{margin:0;font:700 18px/1.2 var(--head)}
+.lb-bar span{color:var(--muted);font-size:14px}
+.lb-bar .grow{flex:1;min-width:160px}
+.lb-swipe{display:none}
+
+/* ---------- locked footer ---------- */
+.picker-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(20,22,27,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.picker-bar::before{content:"";display:block;height:3px;background:var(--rainbow)}
+.picker-inner{max-width:1200px;margin:0 auto;padding:12px 20px;min-height:var(--footer-h);display:flex;align-items:center;gap:18px}
+.count{display:flex;align-items:center;gap:14px;min-width:0;flex:1}
+.pips{display:flex;gap:6px;flex:none}
+.pips i{width:14px;height:14px;border-radius:50%;border:2px solid #4a505c;transition:all .15s}
+.pips i.on{border-color:#fff;background:#fff}
+.count-text{min-width:0}
+.count-text b{display:block;font:700 18px/1.15 var(--head);letter-spacing:.02em}
+.count-text small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.primary{border:0;border-radius:10px;padding:14px 26px;background:#fff;color:#000;font:700 15px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.primary:hover{filter:brightness(.92)}
+.primary:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.secondary{border:1px solid var(--line);border-radius:10px;padding:12px 18px;background:transparent;font:600 14px/1 var(--head);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.secondary:hover{color:var(--text);border-color:#444a56}
+
+/* ---------- thank-you ---------- */
+.done{max-width:620px;margin:60px auto 0;text-align:center;padding:0 20px}
+.done .check{width:64px;height:64px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
+.done h2{font:700 30px/1.1 var(--head);margin:0 0 8px;text-transform:uppercase}
+.done p{color:var(--muted);margin:6px 0}
+.done ol{list-style:none;padding:0;margin:22px 0;display:grid;gap:10px;text-align:left}
+.done li{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}
+.done li img{width:96px;height:64px;object-fit:contain;background:#fff;border-radius:8px}
+.done li b{display:block;font:600 15px/1.2 var(--head)}
+.done li span{font-size:13px;color:var(--muted)}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.toast{position:fixed;left:50%;bottom:calc(var(--footer-h) + env(safe-area-inset-bottom) + 18px);transform:translate(-50%,20px);background:#fff;color:#000;border-radius:12px;padding:10px 16px;width:max-content;font-weight:600;font-size:14px;line-height:1.35;opacity:0;transition:all .2s;z-index:60;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.load-err{max-width:640px;margin:60px auto;padding:20px;text-align:center;color:var(--muted)}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;text-align:center;padding:24px 20px;margin-top:48px}
+
+@media (max-width:760px){
+  .brand span{display:none}
+  .hero{padding-top:28px}
+  .fields{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .wrap{padding:0 12px}
+  .about{padding:16px}
+  .info{padding:10px 10px 12px}
+  .info h3{font-size:14px}
+  .tick{width:26px;height:26px;right:8px;top:8px}
+  .num{left:8px;top:8px}
+  .picker-inner{padding:10px 14px;gap:12px}
+  .pips i{width:11px;height:11px}
+  .count{gap:10px}
+  .count-text b{font-size:16px}
+  .primary{padding:13px 18px}
+  .lb-bar{gap:10px;padding:12px}
+  .lb-bar .grow{flex-basis:100%}
+  .lb-bar button{flex:1}
+  .lb-bar h3{font-size:16px}
+  /* wide team lineups: show them taller and let people swipe sideways */
+  .lightbox.wide .lb-img{overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}
+  .lightbox.wide .lb-img img{max-width:none;max-height:none;height:min(50vh,260px);width:auto}
+  .lightbox.wide .lb-swipe{display:block;font-size:13px;color:var(--muted);margin-top:4px}
+}
+@media (max-width:420px){
+  .pips{display:none}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../" aria-label="Avenues Robotics Store">
+      <img src="../img/logo.png" alt="Avenues Robotics">
+      <span>Avenues Robotics Store</span>
+    </a>
+  </div>
+</div>
+
+<div id="app">
+  <section class="hero wrap">
+    <h1>Vote for Avenues Robotics hat designs</h1>
+    <p>Help choose some hat designs to add to the Avenues Robotics store. <b>Tap up to <span class="maxN">5</span> hats you'd want to wear</b> and press Submit. Tap a hat again to unselect it. Use the magnifier to see a hat up close.</p>
+    <div id="demoBanner" class="banner demo" hidden><div><b>Demo mode:</b> no vote endpoint is set in <code>survey.json</code>, so votes are not saved.</div></div>
+    <div id="closedBanner" class="banner closed" hidden><div><b>Voting is closed.</b> Thanks to everyone who voted!</div></div>
+    <div id="againBanner" class="banner again" hidden><div>You've already voted on this device. Submitting again sends a second response.</div></div>
+  </section>
+
+  <form id="voteForm" class="wrap" novalidate>
+    <section class="about" aria-labelledby="aboutTitle">
+      <div class="fields">
+        <div class="field">
+          <label for="name">Your name <span class="req">*</span></label>
+          <input class="text" id="name" name="name" autocomplete="name" maxlength="100" required>
+          <div class="err-msg" id="nameErr"></div>
+        </div>
+        <fieldset class="field">
+          <legend>I am a… <span class="req">*</span></legend>
+          <div class="choices" id="roleChoices"></div>
+          <div class="err-msg" id="roleErr"></div>
+        </fieldset>
+        <fieldset class="field full">
+          <legend>Team <span class="req">*</span></legend>
+          <div class="choices" id="teamChoices"></div>
+          <div class="err-msg" id="teamErr"></div>
+        </fieldset>
+      </div>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+    </section>
+
+    <div id="groups"></div>
+  </form>
+
+  <footer class="site">Avenues Robotics · FIRST Tech Challenge</footer>
+</div>
+
+<div class="picker-bar" id="pickerBar" role="region" aria-label="Your picks">
+  <div class="picker-inner">
+    <div class="count">
+      <div class="pips" id="pips" aria-hidden="true"></div>
+      <div class="count-text" aria-live="polite">
+        <b id="countBig">0 of 5 selected</b>
+        <small id="countHint">Pick up to 5 hats.</small>
+      </div>
+    </div>
+    <button class="primary" id="submitBtn" type="submit" form="voteForm">Submit</button>
+  </div>
+</div>
+
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+  <div class="lb-img"><img id="lbImg" alt=""></div>
+  <div class="lb-bar">
+    <div class="grow"><h3 id="lbTitle"></h3><span id="lbSub"></span><small class="lb-swipe">Swipe the picture sideways to see every team.</small></div>
+    <button class="secondary" type="button" id="lbClose">Close</button>
+    <button class="primary" type="button" id="lbToggle">Select</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const el = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) {
+      if (k === 'class') n.className = v;
+      else if (k === 'text') n.textContent = v;
+      else if (k === 'style') n.style.cssText = v;
+      else n.setAttribute(k, v);
+    }
+    kids.flat().forEach(k => k != null && n.append(k));
+    return n;
+  };
+  const imgFor = id => `hats/hat-${String(id).padStart(2, '0')}.webp`;
+  const VOTED_KEY = 'ar-hat-survey-voted';
+
+  let cfg, hats = [], byId = {}, MAX = 5, closed = false;
+  const picks = [];   // hat ids in the order they were picked
+  let pendingKey = null, lbId = null;
+
+  /* ---------- toast ---------- */
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  /* ---------- build ---------- */
+  function buildChoices(container, name, items) {
+    items.forEach(it => {
+      const label = typeof it === 'string' ? it : it.name;
+      const input = el('input', { type: 'radio', name, value: label });
+      const span = el('span', {}, it.color ? el('i', { style: `--c:${it.color}` }) : null, label);
+      container.append(el('label', { class: 'choice' }, input, span));
+    });
+  }
+
+  function hatCard(h) {
+    const id = 'hat' + h.id;
+    const input = el('input', { type: 'checkbox', id, value: h.id, 'aria-describedby': id + '-sub' });
+    const card = el('div', { class: 'hat', 'data-id': h.id },
+      input,
+      el('label', { for: id },
+        el('div', { class: 'media' },
+          el('img', { src: imgFor(h.id), alt: `${h.name}, ${h.color}`, loading: 'lazy', decoding: 'async' }),
+          el('span', { class: 'num', text: '#' + h.id }),
+          el('span', { class: 'tick', 'aria-hidden': 'true' }, svgCheck()),
+          el('button', { type: 'button', class: 'zoom', 'aria-label': `Enlarge #${h.id} ${h.name}, ${h.color}` }, svgZoom())
+        ),
+        el('div', { class: 'info' },
+          el('h3', { text: h.name }),
+          el('span', { id: id + '-sub', text: h.color })
+        )
+      )
+    );
+    input.addEventListener('change', () => toggle(h.id, input.checked));
+    card.querySelector('.zoom').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openLightbox(h.id); });
+    return card;
+  }
+
+  function svgCheck() {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.innerHTML = '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>';
+    return s;
+  }
+  function svgZoom() {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true');
+    s.innerHTML = '<circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l5 5M10.5 8v5M8 10.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    return s;
+  }
+
+  function build() {
+    const s = cfg.settings || {};
+    MAX = Number(s.maxPicks) || 5;
+    document.querySelectorAll('.maxN').forEach(n => n.textContent = MAX);
+    hats = cfg.hats || [];
+    hats.forEach(h => byId[h.id] = h);
+
+    buildChoices($('#roleChoices'), 'role', s.roles || ['Student', 'Parent or other family member']);
+    buildChoices($('#teamChoices'), 'team', s.teams || []);
+
+    const groupsEl = $('#groups');
+    const groups = (cfg.groups && cfg.groups.length) ? cfg.groups : [{ id: null, name: 'Hats' }];
+    groups.forEach(g => {
+      const list = hats.filter(h => g.id == null || h.group === g.id);
+      if (!list.length) return;
+      const allWide = list.every(h => h.wide);
+      groupsEl.append(el('section', { class: 'group', 'aria-label': g.name },
+        el('div', { class: 'group-head' }, el('h2', { text: g.name }), g.note ? el('p', { text: g.note }) : null),
+        el('div', { class: 'grid' + (allWide ? ' wide' : '') }, list.map(hatCard))
+      ));
+    });
+
+    $('#pips').append(...Array.from({ length: MAX }, () => el('i')));
+    $('#demoBanner').hidden = !!s.voteEndpoint;
+
+    if (s.surveyOpen === false) closed = true;
+    if (s.deadline) { const d = new Date(s.deadline); if (!isNaN(d) && Date.now() > d.getTime()) closed = true; }
+    if (closed) {
+      $('#closedBanner').hidden = false;
+      $('#demoBanner').hidden = true;
+      document.querySelectorAll('#voteForm input').forEach(i => i.disabled = true);
+      $('#submitBtn').disabled = true;
+    }
+    try { if (localStorage.getItem(VOTED_KEY) && !closed) $('#againBanner').hidden = false; } catch (e) {}
+    render();
+  }
+
+  /* ---------- selection ---------- */
+  function toggle(id, want) {
+    const i = picks.indexOf(id);
+    if (want && i === -1) {
+      if (picks.length >= MAX) {
+        const box = $('#hat' + id); if (box) box.checked = false;
+        toast(`You can pick up to ${MAX}. Unselect one to swap it out.`);
+        return false;
+      }
+      picks.push(id);
+    } else if (!want && i !== -1) {
+      picks.splice(i, 1);
+    }
+    render();
+    return true;
+  }
+
+  function render() {
+    const n = picks.length, full = n >= MAX;
+    document.querySelectorAll('.hat').forEach(card => {
+      const id = Number(card.dataset.id), on = picks.includes(id);
+      card.classList.toggle('on', on);
+      card.classList.toggle('maxed', full && !on);
+      card.querySelector('input').checked = on;
+    });
+    document.querySelectorAll('#pips i').forEach((p, i) => p.classList.toggle('on', i < n));
+    $('#countBig').textContent = `${n} of ${MAX} selected`;
+    $('#countHint').textContent =
+      closed ? 'Voting is closed.' :
+      n === 0 ? `Pick up to ${MAX} hats.` :
+      full ? `That's ${MAX}. Unselect one to swap.` :
+      `You can pick ${MAX - n} more.`;
+    if (lbId != null) syncLightboxBtn();
+  }
+
+  /* ---------- lightbox ---------- */
+  const lb = $('#lightbox');
+  function openLightbox(id) {
+    const h = byId[id]; lbId = id;
+    $('#lbImg').src = imgFor(id);
+    $('#lbImg').alt = `${h.name}, ${h.color}`;
+    $('#lbTitle').textContent = `#${h.id} ${h.name}`;
+    $('#lbSub').textContent = h.color;
+    lb.classList.toggle('wide', !!h.wide);
+    lb.querySelector('.lb-img').scrollLeft = 0;
+    syncLightboxBtn();
+    if (typeof lb.showModal === 'function') lb.showModal(); else window.open(imgFor(id), '_blank');
+  }
+  function syncLightboxBtn() {
+    const on = picks.includes(lbId), b = $('#lbToggle');
+    b.textContent = on ? 'Unselect' : 'Select';
+    b.disabled = closed || (!on && picks.length >= MAX);
+  }
+  $('#lbClose').addEventListener('click', () => lb.close());
+  $('#lbToggle').addEventListener('click', () => { if (toggle(lbId, !picks.includes(lbId))) lb.close(); });
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.addEventListener('close', () => { lbId = null; });
+
+  /* ---------- validation + submit ---------- */
+  function val(name) { const c = document.querySelector(`#voteForm input[name="${name}"]:checked`); return c ? c.value : ''; }
+  function setErr(field, msg) {
+    $('#' + field + 'Err').textContent = msg;
+    const target = field === 'name' ? $('#name') : $('#' + field + 'Choices');
+    target.classList.toggle('invalid', !!msg);
+  }
+  $('#name').addEventListener('input', () => setErr('name', ''));
+  document.addEventListener('change', e => {
+    if (e.target.name === 'role') setErr('role', '');
+    if (e.target.name === 'team') setErr('team', '');
+  });
+
+  $('#voteForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (closed) return;
+    const name = $('#name').value.trim(), role = val('role'), team = val('team');
+    setErr('name', name ? '' : 'Please enter your name.');
+    setErr('role', role ? '' : 'Choose Student or Parent/family member.');
+    setErr('team', team ? '' : 'Choose a team.');
+    if (!name || !role || !team) {
+      $('.about').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (!name) setTimeout(() => $('#name').focus({ preventScroll: true }), 300);
+      toast('Please fill in your name, who you are, and your team.');
+      return;
+    }
+    if (!picks.length) { toast(`Pick at least one hat (up to ${MAX}).`); return; }
+
+    const btn = $('#submitBtn');
+    btn.disabled = true; btn.textContent = 'Sending…';
+    pendingKey = pendingKey || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
+    const payload = {
+      name, role, team, picks: picks.slice(),
+      clientKey: pendingKey,
+      website: document.querySelector('#voteForm input[name="website"]').value
+    };
+    try {
+      const url = cfg.settings.voteEndpoint;
+      if (url) {
+        // text/plain body = "simple" request, so no CORS preflight (Apps Script can't answer OPTIONS)
+        const res = await fetch(url, { method: 'POST', body: JSON.stringify(payload), redirect: 'follow' });
+        const data = await res.json();
+        if (!data.ok) throw new Error(data.error || 'Something went wrong.');
+      } else {
+        await new Promise(r => setTimeout(r, 500)); // demo mode
+      }
+      try { localStorage.setItem(VOTED_KEY, new Date().toISOString()); } catch (e) {}
+      showThanks(name);
+    } catch (ex) {
+      btn.disabled = false; btn.textContent = 'Submit';
+      toast((ex && ex.message && !/Failed to fetch|NetworkError|JSON|Load failed/i.test(ex.message))
+        ? ex.message : "Couldn't send your vote. Check your connection and try again.");
+    }
+  });
+
+  function showThanks(name) {
+    $('#pickerBar').hidden = true;
+    document.body.style.paddingBottom = '0';
+    const app = $('#app');
+    app.replaceChildren(
+      el('section', { class: 'done', role: 'status' },
+        el('div', { class: 'check' }, svgCheck()),
+        el('h2', { text: 'Thanks for voting!' }),
+        el('p', { text: `Got it, ${name.split(' ')[0]}. Here are your picks:` }),
+        el('ol', {}, picks.map(id => {
+          const h = byId[id];
+          return el('li', {}, el('img', { src: imgFor(id), alt: '' }),
+            el('div', {}, el('b', { text: `#${h.id} ${h.name}` }), el('span', { text: h.color })));
+        })),
+        el('p', { text: "We'll add the most popular hats to the team store." })
+      ),
+      el('footer', { class: 'site', text: 'Avenues Robotics · FIRST Tech Challenge' })
+    );
+    window.scrollTo({ top: 0 });
+  }
+
+  /* ---------- load ---------- */
+  fetch('survey.json', { cache: 'no-cache' })
+    .then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(data => { cfg = data; build(); })
+    .catch(() => {
+      $('#pickerBar').hidden = true;
+      $('#app').replaceChildren(el('div', { class: 'load-err', text: "The survey couldn't load. Please refresh the page. (If you're testing locally, run a local web server; opening the file directly won't work.)" }));
+    });
+})();
+</script>
+</body>
+</html>

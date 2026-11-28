@@ -1,0 +1,55 @@
+{
+  "settings": {
+    "title": "Avenues Robotics Hat Survey",
+    "voteEndpoint": "",
+    "surveyOpen": true,
+    "deadline": "",
+    "maxPicks": 5,
+    "contactEmail": "",
+    "roles": ["Student", "Parent or other family member"],
+    "teams": [
+      { "name": "Ruckus",       "color": "#22b34b" },
+      { "name": "Tritonics",    "color": "#1ea7ec" },
+      { "name": "Lovelace",     "color": "#ff3fa4" },
+      { "name": "Hephaestech",  "color": "#ff7a1a" },
+      { "name": "Tic Tac Tech", "color": "#ffd91a" },
+      { "name": "KINET!CS",     "color": "#ff3b3b" },
+      { "name": "Abracadabra",  "color": "#b04de0" }
+    ]
+  },
+
+  "groups": [
+    { "id": "trucker",      "name": "Trucker hats",       "note": "Structured front with mesh back." },
+    { "id": "patch",        "name": "Patch truckers",     "note": "The logo is on a sewn-on patch." },
+    { "id": "unstructured", "name": "Unstructured caps",  "note": "Soft, relaxed fit hat." },
+    { "id": "team",         "name": "Team color truckers","note": "Trucker hat style in each team's colors. Tap the magnifier to see all seven." },
+    { "id": "beanie",       "name": "Beanies",            "note": "" }
+  ],
+
+  "hats": [
+    { "id": 1,  "group": "trucker",      "name": "Rainbow Outline Trucker",              "color": "Black / Black" },
+    { "id": 2,  "group": "trucker",      "name": "Rainbow Trucker",                      "color": "Black / Black" },
+    { "id": 3,  "group": "trucker",      "name": "Rainbow Outline Trucker",              "color": "Black / Charcoal" },
+    { "id": 4,  "group": "trucker",      "name": "Rainbow Trucker",                      "color": "Black / Charcoal" },
+    { "id": 5,  "group": "trucker",      "name": "Classic Logo Trucker",                 "color": "Black / Black" },
+    { "id": 6,  "group": "trucker",      "name": "Classic Logo Trucker",                 "color": "Black / Charcoal" },
+    { "id": 7,  "group": "patch",        "name": "Rainbow Black Patch Trucker",          "color": "Black / Charcoal" },
+    { "id": 8,  "group": "patch",        "name": "Rainbow Outline White Patch Trucker",  "color": "Black / Charcoal" },
+    { "id": 9,  "group": "patch",        "name": "Rainbow White Patch Trucker",          "color": "Black / Charcoal" },
+    { "id": 10, "group": "patch",        "name": "Rainbow Outline White Patch Trucker",  "color": "Charcoal / White" },
+    { "id": 11, "group": "patch",        "name": "Rainbow White Patch Trucker",          "color": "Charcoal / White" },
+    { "id": 12, "group": "unstructured", "name": "Classic Unstructured Cap",             "color": "Black logo" },
+    { "id": 13, "group": "unstructured", "name": "Classic Unstructured Cap",             "color": "Grey logo" },
+    { "id": 14, "group": "unstructured", "name": "Classic Unstructured Cap",             "color": "Light grey logo" },
+    { "id": 15, "group": "unstructured", "name": "Classic Unstructured Cap",             "color": "White logo" },
+    { "id": 16, "group": "unstructured", "name": "Rainbow Outline Unstructured Cap",     "color": "Black" },
+    { "id": 17, "group": "unstructured", "name": "Grey & White Unstructured Cap",        "color": "Black" },
+    { "id": 18, "group": "team",         "name": "Classic Logo Team Trucker",            "color": "Your team's colors", "wide": true },
+    { "id": 19, "group": "team",         "name": "Rainbow Outline Team Trucker",         "color": "Your team's colors", "wide": true },
+    { "id": 20, "group": "team",         "name": "Rainbow Team Trucker",                 "color": "Your team's colors", "wide": true },
+    { "id": 21, "group": "beanie",       "name": "9\" Fisherman Beanie",                 "color": "Black" },
+    { "id": 22, "group": "beanie",       "name": "9\" Fisherman Beanie",                 "color": "Grey" },
+    { "id": 23, "group": "beanie",       "name": "12\" Cuff Beanie",                     "color": "Black" },
+    { "id": 24, "group": "beanie",       "name": "12\" Cuff Beanie",                     "color": "Grey" }
+  ]
+}

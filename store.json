@@ -1,0 +1,141 @@
+{
+  "settings": {
+    "storeName": "Avenues Robotics Store",
+    "orderEndpoint": "",
+    "preview": true,
+    "pricesTBD": true,
+    "storeOpen": true,
+    "orderDeadline": "",
+    "contactEmail": "",
+    "currency": "USD",
+    "maxQtyPerLine": 20,
+    "billingNote": "No payment is collected now. We'll send you a bill after orders close.",
+    "teams": [
+      "Ruckus (14712)",
+      "Tritonics (17253)",
+      "Lovelace (20701)",
+      "Hephaestech (24416)",
+      "Tic Tac Tech (32706)",
+      "KINET!CS (39047)",
+      "Abracadabra (39048)",
+      "Not on a team / other"
+    ]
+  },
+
+  "sizeSets": {
+    "tee": ["Youth S", "Youth M", "Youth L", "Adult XS", "Adult S", "Adult M", "Adult L", "Adult XL", "Adult 2XL", "Adult 3XL"],
+    "hoodie": ["Youth S", "Youth M", "Youth L", "Adult S", "Adult M", "Adult L", "Adult XL", "Adult 2XL", "Adult 3XL"]
+  },
+
+  "products": [
+    {
+      "id": "hoodie",
+      "name": "Avenues Robotics Hoodie",
+      "team": "All teams",
+      "number": "",
+      "color": "rainbow",
+      "price": 45,
+      "sizeSet": "hoodie",
+      "upcharge": { "Adult 2XL": 0, "Adult 3XL": 0 },
+      "front": "img/hoodie-front.webp",
+      "back": "img/hoodie-back.webp"
+    },
+    {
+      "id": "ar-tee",
+      "name": "Avenues Robotics T-shirt",
+      "filterLabel": "AR T-shirt",
+      "team": "All teams",
+      "number": "",
+      "color": "rainbow",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/ar-tee-front.webp",
+      "back": "img/ar-tee-back.webp"
+    },
+    {
+      "id": "ruckus-tee",
+      "name": "Ruckus T-shirt",
+      "team": "Ruckus",
+      "number": "14712",
+      "color": "#22b34b",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/ruckus-front.webp",
+      "back": "img/ruckus-back.webp"
+    },
+    {
+      "id": "tritonics-tee",
+      "name": "Tritonics T-shirt",
+      "team": "Tritonics",
+      "number": "17253",
+      "color": "#1ea7ec",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/tritonics-front.webp",
+      "back": "img/tritonics-back.webp"
+    },
+    {
+      "id": "lovelace-tee",
+      "name": "Lovelace T-shirt",
+      "team": "Lovelace",
+      "number": "20701",
+      "color": "#ff3fa4",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/lovelace-front.webp",
+      "back": "img/lovelace-back.webp"
+    },
+    {
+      "id": "hephaestech-tee",
+      "name": "Hephaestech T-shirt",
+      "team": "Hephaestech",
+      "number": "24416",
+      "color": "#ff7a1a",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/hephaestech-front.webp",
+      "back": "img/hephaestech-back.webp"
+    },
+    {
+      "id": "tictactech-tee",
+      "name": "Tic Tac Tech T-shirt",
+      "team": "Tic Tac Tech",
+      "number": "32706",
+      "color": "#ffd91a",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/tictactech-front.webp",
+      "back": "img/tictactech-back.webp"
+    },
+    {
+      "id": "kinetics-tee",
+      "name": "KINET!CS T-shirt",
+      "team": "KINET!CS",
+      "number": "39047",
+      "color": "#ff3b3b",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/kinetics-front.webp",
+      "back": "img/kinetics-back.webp"
+    },
+    {
+      "id": "abracadabra-tee",
+      "name": "Abracadabra T-shirt",
+      "team": "Abracadabra",
+      "number": "39048",
+      "color": "#b04de0",
+      "price": 20,
+      "sizeSet": "tee",
+      "upcharge": {},
+      "front": "img/abracadabra-front.webp",
+      "back": "img/abracadabra-back.webp"
+    }
+  ]
+}
