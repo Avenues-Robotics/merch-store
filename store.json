@@ -1,7 +1,7 @@
 {
   "settings": {
     "storeName": "Avenues Robotics Store",
-    "orderEndpoint": "",
+    "orderEndpoint": "https://script.google.com/macros/s/AKfycbwmNz9tPDZ-tXL6KAVGI8q9g_CJona8m0imQ2cW1MZAIhi9_eyS6wLZb9ZwB1hVnxB0/exec",
     "preview": true,
     "pricesTBD": true,
     "storeOpen": true,

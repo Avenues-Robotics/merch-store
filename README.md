@@ -1,4 +1,4 @@
-# Avenues Robotics Team Store
+# Avenues Robotics Store
 
 A small store page for team shirts and hoodies. Families add items and sizes to a cart, then check out with their contact info. **No payment is collected online.** Each order goes into a Google Sheet so you can bill families later.
 
@@ -27,9 +27,9 @@ product_img/        your original artwork (not published; see .gitignore)
 
 ## 2. Put the site on GitHub Pages
 
-1. Create a repo, for example `merch` in the `Avenues-Robotics` org, and push this folder to it.
+1. Create a repo named `merch-store` in the `Avenues-Robotics` org, and push this folder to it.
 2. In the repo, go to **Settings → Pages → Source: Deploy from a branch → `main` / root**.
-3. The site will be at `https://avenues-robotics.github.io/merch/`. Your `store.json` will be at `https://avenues-robotics.github.io/merch/store.json`.
+3. The site will be at `https://avenues-robotics.github.io/merch-store/`. Your `store.json` will be at `https://avenues-robotics.github.io/merch-store/store.json`.
 
 ## 3. Set up the Sheet
 
@@ -37,9 +37,9 @@ One Sheet and one script handle both store orders and hat survey votes.
 
 1. Create a new Google Sheet, for example "Avenues Robotics Store".
 2. Open **Extensions → Apps Script**. Delete the starter code and paste in all of `apps-script/Code.gs`.
-3. At the top of the script, set:
-   - `CATALOG_URL`: the `store.json` URL from step 2.
-   - `SURVEY_URL`: the hat survey's `survey.json` URL, for example `https://avenues-robotics.github.io/merch/hat_survey/survey.json`.
+3. At the top of the script, check or set:
+   - `CATALOG_URL`: already set to `https://avenues-robotics.github.io/merch-store/store.json`. Change it only if the site lives somewhere else.
+   - `SURVEY_URL`: already set to `https://avenues-robotics.github.io/merch-store/hat_survey/survey.json`.
    - `ADMIN_EMAIL`: your email, if you want a copy of every order.
 4. Save. In the function dropdown, choose **`setup`** and click **Run**. Approve the permissions it asks for (Sheets, sending email, fetching store.json and survey.json). This creates the **Orders**, **Billing**, **Size Totals**, **Votes**, and **Hat Results** tabs.
 5. Click **Deploy → New deployment → type: Web app**.

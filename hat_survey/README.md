@@ -11,7 +11,7 @@ hat_survey/
 apps-script/Code.gs        backend shared with the store (orders + votes)
 ```
 
-Once the main site is on GitHub Pages, the survey is at `https://avenues-robotics.github.io/merch/hat_survey/`.
+Once the main site is on GitHub Pages, the survey is at `https://avenues-robotics.github.io/merch-store/hat_survey/`.
 
 ## 1. Edit `survey.json`
 
@@ -26,11 +26,11 @@ Once the main site is on GitHub Pages, the survey is at `https://avenues-robotic
 
 Votes go into the same Google Sheet as store orders, on their own **Votes** and **Hat Results** tabs. Follow step 3 of the main [README](../README.md):
 
-- In `apps-script/Code.gs`, set `SURVEY_URL` to your live `survey.json` URL, for example `https://avenues-robotics.github.io/merch/hat_survey/survey.json`.
+- In `apps-script/Code.gs`, `SURVEY_URL` is already set to `https://avenues-robotics.github.io/merch-store/hat_survey/survey.json`. Change it only if the site lives somewhere else.
 - Run **`setup`** to create the tabs.
 - Paste the deployment URL into `voteEndpoint` here as well as `orderEndpoint` in `store.json`.
 
-If the store Sheet is already set up, paste in the new `Code.gs`, set `SURVEY_URL`, run `setup` again, and redeploy as a **new version** (Deploy → Manage deployments → ✏️). The URL stays the same, and the existing order tabs are kept.
+If the store Sheet is already set up, paste in the new `Code.gs`, run `setup` again, and redeploy as a **new version** (Deploy → Manage deployments → ✏️). The URL stays the same, and the existing order tabs are kept.
 
 ## Reading the results
 

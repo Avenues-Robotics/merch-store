@@ -20,9 +20,9 @@
 
 const CONFIG = {
   // Full URL of store.json on your GitHub Pages site:
-  CATALOG_URL: 'https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO/store.json',
+  CATALOG_URL: 'https://avenues-robotics.github.io/merch-store/store.json',
   // Full URL of the hat survey's survey.json:
-  SURVEY_URL: 'https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPO/hat_survey/survey.json',
+  SURVEY_URL: 'https://avenues-robotics.github.io/merch-store/hat_survey/survey.json',
   // Where a copy of every order is sent (leave '' to skip):
   ADMIN_EMAIL: '',
   // Name on emails sent to families:
