@@ -6,6 +6,7 @@
     "deadline": "",
     "maxPicks": 5,
     "contactEmail": "",
+    "likelyChoices": ["Likely", "Probably", "Maybe", "Unlikely"],
     "roles": ["Student", "Parent or other family member"],
     "teams": [
       { "name": "Ruckus",       "color": "#22b34b" },

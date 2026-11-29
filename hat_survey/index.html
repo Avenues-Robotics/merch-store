@@ -61,6 +61,7 @@ a{color:inherit}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0;border:0;margin:0;padding:0}
 .field.full{grid-column:1/-1}
 .field > label,.field legend{font-size:13px;color:var(--muted);font-weight:500;padding:0}
+.field legend{margin-bottom:10px}
 .req{color:var(--err)}
 .text{background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%}
 .text.invalid{border-color:var(--err)}
@@ -221,6 +222,11 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
           <div class="choices" id="teamChoices"></div>
           <div class="err-msg" id="teamErr"></div>
         </fieldset>
+        <fieldset class="field full">
+          <legend>How likely are you to buy a hat? <span class="req">*</span></legend>
+          <div class="choices" id="likelyChoices"></div>
+          <div class="err-msg" id="likelyErr"></div>
+        </fieldset>
       </div>
       <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
     </section>
@@ -339,6 +345,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
 
     buildChoices($('#roleChoices'), 'role', s.roles || ['Student', 'Parent or other family member']);
     buildChoices($('#teamChoices'), 'team', s.teams || []);
+    buildChoices($('#likelyChoices'), 'likely', s.likelyChoices || ['Likely', 'Probably', 'Maybe', 'Unlikely']);
 
     const groupsEl = $('#groups');
     const groups = (cfg.groups && cfg.groups.length) ? cfg.groups : [{ id: null, name: 'Hats' }];
@@ -436,19 +443,21 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
   document.addEventListener('change', e => {
     if (e.target.name === 'role') setErr('role', '');
     if (e.target.name === 'team') setErr('team', '');
+    if (e.target.name === 'likely') setErr('likely', '');
   });
 
   $('#voteForm').addEventListener('submit', async e => {
     e.preventDefault();
     if (closed) return;
-    const name = $('#name').value.trim(), role = val('role'), team = val('team');
+    const name = $('#name').value.trim(), role = val('role'), team = val('team'), likely = val('likely');
     setErr('name', name ? '' : 'Please enter your name.');
     setErr('role', role ? '' : 'Choose Student or Parent/family member.');
     setErr('team', team ? '' : 'Choose a team.');
-    if (!name || !role || !team) {
+    setErr('likely', likely ? '' : 'Choose how likely you are to buy a hat.');
+    if (!name || !role || !team || !likely) {
       $('.about').scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (!name) setTimeout(() => $('#name').focus({ preventScroll: true }), 300);
-      toast('Please fill in your name, who you are, and your team.');
+      toast('Please fill in your name, who you are, your team, and how likely you are to buy.');
       return;
     }
     if (!picks.length) { toast(`Pick at least one hat (up to ${MAX}).`); return; }
@@ -457,7 +466,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
     btn.disabled = true; btn.textContent = 'Sending…';
     pendingKey = pendingKey || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random());
     const payload = {
-      name, role, team, picks: picks.slice(),
+      name, role, team, likely, picks: picks.slice(),
       clientKey: pendingKey,
       website: document.querySelector('#voteForm input[name="website"]').value
     };

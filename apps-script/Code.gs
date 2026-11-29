@@ -15,7 +15,8 @@
  * Hat survey votes:
  *  - Checks each pick against the live survey.json (valid hat ids, max picks, team list)
  *  - Writes one row per picked hat to the "Votes" tab
- *  - Keeps a "Hat Results" tab with totals per hat: overall, Student vs Parent/family, and per team
+ *  - Keeps a "Hat Results" tab with totals per hat: overall, Student vs Parent/family, and per team,
+ *    plus how many people said they're Likely / Probably / Maybe / Unlikely to buy a hat
  */
 
 const CONFIG = {
@@ -36,7 +37,9 @@ const CONFIG = {
 const ORDER_HEADERS = ['Timestamp', 'Order ID', 'Parent / Guardian', 'Email', 'Phone', 'Student', 'Team',
   'Item', 'Size', 'Qty', 'Unit Price', 'Line Total', 'Order Total', 'Notes', 'Status'];
 const STATUS_OPTIONS = ['New', 'Billed', 'Paid', 'Delivered', 'Cancelled'];
-const VOTE_HEADERS = ['Timestamp', 'Response ID', 'Name', 'Student / Parent', 'Team', 'Hat #', 'Hat', 'Color'];
+// New columns go at the END so existing Votes rows and Hat Results formulas keep lining up.
+const VOTE_HEADERS = ['Timestamp', 'Response ID', 'Name', 'Student / Parent', 'Team', 'Hat #', 'Hat', 'Color', 'Likely to Buy'];
+const LIKELY_DEFAULT = ['Likely', 'Probably', 'Maybe', 'Unlikely'];
 const RESULTS_TAB = 'Hat Results';
 
 /* ------------------------------------------------------------------ */
@@ -184,6 +187,9 @@ function handleVote_(body) {
     if (roles.indexOf(role) === -1) return fail_('Please choose Student or Parent/family member.');
     const teams = (s.teams || []).map(function (t) { return typeof t === 'string' ? t : t.name; });
     if (teams.length && teams.indexOf(team) === -1) return fail_('Please choose a team from the list.');
+    // Blank is allowed so pages loaded before this question was added can still submit.
+    const likely = clean_(body.likely, 30);
+    if (likely && (s.likelyChoices || LIKELY_DEFAULT).indexOf(likely) === -1) return fail_('Please choose how likely you are to buy a hat.');
 
     const byId = {};
     (survey.hats || []).forEach(function (h) { byId[h.id] = h; });
@@ -215,7 +221,7 @@ function handleVote_(body) {
       const sheet = votesSheet_();
       const now = new Date();
       const rows = picks.map(function (h) {
-        return [now, responseId, safe_(name), role, team, h.id, h.name, h.color || ''];
+        return [now, responseId, safe_(name), role, team, h.id, h.name, h.color || '', likely];
       });
       sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, VOTE_HEADERS.length).setValues(rows);
       SpreadsheetApp.flush();
@@ -336,6 +342,11 @@ function votesSheet_() {
     sh.getRange('A:A').setNumberFormat('yyyy-mm-dd h:mm am/pm');
     sh.setColumnWidth(7, 280);
   }
+  // Older Votes tabs were made before later columns existed: add any missing headers (never moves data).
+  const top = sh.getRange(1, 1, 1, VOTE_HEADERS.length).getValues()[0];
+  VOTE_HEADERS.forEach(function (hdr, i) {
+    if (top[i] === '') sh.getRange(1, i + 1).setValue(hdr).setFontWeight('bold');
+  });
   return sh;
 }
 
@@ -376,6 +387,19 @@ function buildHatResults() {
     sh.getRange(4, rc).setFormula('=SEQUENCE(' + rows.length + ')');
     sh.getRange(4, rc + 1).setFormula('=SORT(B4:C' + last + ',2,FALSE,1,TRUE)');
   }
+
+  // How likely people are to buy, counted once per person (Votes has one row per hat picked)
+  const lc = rc + 4;
+  const likelyChoices = s.likelyChoices || LIKELY_DEFAULT;
+  sh.getRange(3, lc, 1, 2).setValues([['Likely to buy a hat?', 'People']]).setFontWeight('bold');
+  const lrows = likelyChoices.map(function (c) {
+    return [c, '=COUNTUNIQUEIFS(Votes!B2:B,Votes!I2:I,"' + c.replace(/"/g, '""') + '")'];
+  });
+  const lend = 4 + lrows.length;
+  lrows.push(['Not answered', '=B1-SUM(' + colLetter_(lc + 1) + '4:' + colLetter_(lc + 1) + (lend - 1) + ')']);
+  sh.getRange(4, lc, lrows.length, 2).setValues(lrows);
+  sh.getRange(lend, lc, 1, 2).setFontColor('#888888');
+  sh.setColumnWidth(lc, 160);
 
   sh.setFrozenRows(3);
   sh.setColumnWidth(2, 340);
