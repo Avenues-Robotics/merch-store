@@ -25,14 +25,14 @@
   "sections": [
     { "id": "ar",   "title": "Avenues Robotics Shirts and Hoodies" },
     { "id": "team", "title": "Team Shirts", "teamFilter": true },
-    { "id": "hats", "title": "Hats",
-      "text": "Hats are coming soon! Help us choose which ones to add to the store.",
-      "link": { "label": "Vote in the hat survey", "href": "hat_survey/" } }
+    { "id": "hats", "title": "Hats" }
   ],
 
   "sizeSets": {
     "tee": ["Youth S", "Youth M", "Youth L", "Adult XS", "Adult S", "Adult M", "Adult L", "Adult XL", "Adult 2XL", "Adult 3XL"],
-    "hoodie": ["Youth S", "Youth M", "Youth L", "Adult S", "Adult M", "Adult L", "Adult XL", "Adult 2XL", "Adult 3XL"]
+    "hoodie": ["Youth S", "Youth M", "Youth L", "Adult S", "Adult M", "Adult L", "Adult XL", "Adult 2XL", "Adult 3XL"],
+    "hat": ["One size"],
+    "teamHat": ["Ruckus (14712)", "Tritonics (17253)", "Lovelace (20701)", "Hephaestech (24416)", "Tic Tac Tech (32706)", "KINET!CS (39047)", "Abracadabra (39048)"]
   },
 
   "products": [
@@ -153,6 +153,73 @@
       "upcharge": {},
       "front": "img/abracadabra-front.webp",
       "back": "img/abracadabra-back.webp"
+    },
+    {
+      "id": "hat-team-trucker",
+      "section": "hats",
+      "name": "Classic Logo Team Trucker",
+      "detail": "Your team's colors",
+      "team": "All teams",
+      "number": "",
+      "color": "rainbow",
+      "price": 25,
+      "sizeSet": "teamHat",
+      "sizeLabel": "team",
+      "wide": true,
+      "upcharge": {},
+      "front": "img/hat-team-trucker.webp"
+    },
+    {
+      "id": "hat-rainbow-outline-cap",
+      "section": "hats",
+      "name": "Rainbow Outline Unstructured Cap",
+      "detail": "Black",
+      "team": "All teams",
+      "number": "",
+      "color": "rainbow",
+      "price": 25,
+      "sizeSet": "hat",
+      "upcharge": {},
+      "front": "img/hat-rainbow-outline-cap.webp"
+    },
+    {
+      "id": "hat-cuff-beanie",
+      "section": "hats",
+      "name": "12\" Cuff Beanie",
+      "detail": "Black",
+      "team": "All teams",
+      "number": "",
+      "color": "#ffffff",
+      "price": 25,
+      "sizeSet": "hat",
+      "upcharge": {},
+      "front": "img/hat-cuff-beanie.webp"
+    },
+    {
+      "id": "hat-classic-cap",
+      "section": "hats",
+      "name": "Classic Unstructured Cap",
+      "detail": "White logo",
+      "team": "All teams",
+      "number": "",
+      "color": "#ffffff",
+      "price": 25,
+      "sizeSet": "hat",
+      "upcharge": {},
+      "front": "img/hat-classic-cap.webp"
+    },
+    {
+      "id": "hat-rainbow-outline-trucker",
+      "section": "hats",
+      "name": "Rainbow Outline Trucker",
+      "detail": "Black / Black",
+      "team": "All teams",
+      "number": "",
+      "color": "rainbow",
+      "price": 25,
+      "sizeSet": "hat",
+      "upcharge": {},
+      "front": "img/hat-rainbow-outline-trucker.webp"
     }
   ]
 }

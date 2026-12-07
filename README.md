@@ -16,11 +16,12 @@ product_img/        your original artwork (not published; see .gitignore)
 ## 1. Edit `store.json`
 
 - **price**: the price for each product. **upcharge** adds extra for certain sizes, for example `{ "Adult 2XL": 2, "Adult 3XL": 4 }`.
-- **sections**: the headings on the page, in order. Each product's **section** (`ar` or `team`) decides which heading it appears under. The section with `"teamFilter": true` gets the team filter buttons. A section with a `link` shows a short message and a button instead of products; the Hats section uses this to link to the hat survey.
+- **sections**: the headings on the page, in order. Each product's **section** (`ar`, `team` or `hats`) decides which heading it appears under. The section with `"teamFilter": true` gets the team filter buttons. A section with a `link` shows a short message and a button instead of products.
 - **filterLabel** (optional): the product's name on the filter buttons above the grid. Without it, the button shows the team name.
-- **sizeSets**: the sizes offered for shirts (`tee`) and the hoodie (`hoodie`).
+- **sizeSets**: the sizes offered for shirts (`tee`), the hoodie (`hoodie`), hats (`hat`, just "One size") and the team-color hat (`teamHat`, one entry per team). A product whose size set has only one entry shows it already selected.
+- Optional product fields, used by the hats: **back** can be left out for a product with one photo (no Front/Back switch). **detail** replaces the line under the name (for example the hat color). **sizeLabel** renames the dropdown, for example `"team"` gives "Select team". **wide: true** makes the card span the whole row, for the team lineup image.
 - **orderDeadline**: for example `"2026-12-12T23:59:00-05:00"`. Leave it `""` for no deadline. Once the deadline passes, the page closes ordering automatically.
-- **preview**: while it's `true`, a "PREVIEW: Ordering will start soon" banner shows at the top of the page, and the cart and Add to cart buttons are turned off. Set it to `false` to open ordering.
+- **preview**: while it's `true`, a "PREVIEW: Ordering will start soon" banner shows at the top of the page, and the cart and Add to cart buttons are turned off. People can still open the size and team dropdowns to see what's offered. Set it to `false` to open ordering.
 - **pricesTBD**: while it's `true`, every price on the page shows "TBD". The real prices stay in `price` and `upcharge`, and the order script still uses them. Set it to `false` to show prices.
 - **storeOpen**: set it to `false` to close ordering right away.
 - **contactEmail**: shown on the page so families can ask questions.

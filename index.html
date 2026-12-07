@@ -82,6 +82,8 @@ a{color:inherit}
 .media img.back{opacity:0}
 .media.show-back img.front{opacity:0}
 .media.show-back img.back{opacity:1}
+.card.wide{grid-column:1/-1}
+.card.wide .media{aspect-ratio:7/2}
 .flip{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;background:rgba(10,11,14,.82);border-radius:999px;padding:3px}
 .flip button{border:0;background:transparent;color:#cfd3da;font:600 12px/1 var(--head);letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px}
 .flip button[aria-pressed="true"]{background:#fff;color:#000}
@@ -339,23 +341,25 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
       const sizes = store.sizeSets[p.sizeSet] || [];
       const c = p.color === 'rainbow' ? '#ffffff' : p.color;
       const ups = Object.entries(p.upcharge || {}).filter(([,v]) => Number(v) > 0);
-      return `<article class="card" data-id="${esc(p.id)}" style="--c:${esc(cssColor(p.color))};--on-c:${onColor(c)}">
+      const label = p.sizeLabel || 'size'; // e.g. "team" for the team-color hat
+      // Products with no "back" image (hats) show one picture and no Front/Back switch.
+      return `<article class="card${p.wide ? ' wide' : ''}" data-id="${esc(p.id)}" style="--c:${esc(cssColor(p.color))};--on-c:${onColor(c)}">
         <div class="media">
-          <img class="front" src="${esc(p.front)}" alt="${esc(p.name)}, front" loading="lazy" width="1000" height="1000">
-          <img class="back" src="${esc(p.back)}" alt="${esc(p.name)}, back" loading="lazy" width="1000" height="1000">
+          <img class="front" src="${esc(p.front)}" alt="${esc(p.name)}${p.back ? ', front' : ''}" loading="lazy">
+          ${p.back ? `<img class="back" src="${esc(p.back)}" alt="${esc(p.name)}, back" loading="lazy" width="1000" height="1000">
           <div class="flip" role="group" aria-label="Show front or back">
             <button type="button" data-side="front" aria-pressed="true">Front</button>
             <button type="button" data-side="back" aria-pressed="false">Back</button>
-          </div>
+          </div>` : ''}
         </div>
         <div class="body">
           <div class="title"><h3>${esc(p.name)}</h3><span class="price">${money(Number(p.price))}</span></div>
-          <div class="meta">${p.number ? `<b>Team ${esc(p.number)}</b> · ${esc(p.team)}` : `All seven teams`}</div>
+          <div class="meta">${p.detail ? esc(p.detail) : p.number ? `<b>Team ${esc(p.number)}</b> · ${esc(p.team)}` : `All seven teams`}</div>
           ${ups.length && !store.settings.pricesTBD ? `<div class="size-hint">${ups.map(([s,v]) => `${esc(s)} +${money(Number(v))}`).join(' · ')}</div>` : ''}
           <div class="row">
-            <label class="sr-only" for="size-${esc(p.id)}">Size</label>
-            <select id="size-${esc(p.id)}" class="size" ${open ? '' : 'disabled'}>
-              <option value="">Select size</option>
+            <label class="sr-only" for="size-${esc(p.id)}">${esc(label[0].toUpperCase() + label.slice(1))}</label>
+            <select id="size-${esc(p.id)}" class="size" data-label="${esc(label)}" ${open || isPreview() ? '' : 'disabled'}>
+              ${sizes.length === 1 ? '' : `<option value="">Select ${esc(label)}</option>`}
               ${sizes.map(s => `<option>${esc(s)}</option>`).join('')}
             </select>
             <div class="stepper" aria-label="Quantity">
@@ -380,7 +384,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
       card.querySelectorAll('.flip button').forEach(b => b.setAttribute('aria-pressed', String(b === sideBtn)));
       return;
     }
-    if (e.target.closest('.media')) { // tap image toggles
+    if (e.target.closest('.media') && card.querySelector('.flip')) { // tap image toggles
       const m = card.querySelector('.media'), back = !m.classList.contains('show-back');
       m.classList.toggle('show-back', back);
       card.querySelectorAll('.flip button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.side === 'back') === back)));
@@ -390,11 +394,11 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:13px;t
     if (step) { const q = card.querySelector('.qty'); q.value = clampQty(Number(q.value) + Number(step.dataset.step)); return; }
     if (e.target.closest('.add')) {
       const sel = card.querySelector('.size'), q = card.querySelector('.qty');
-      if (!sel.value) { sel.classList.add('invalid'); sel.focus(); toast('Pick a size first'); return; }
+      if (!sel.value) { sel.classList.add('invalid'); sel.focus(); toast(`Pick a ${sel.dataset.label} first`); return; }
       const qty = clampQty(q.value);
       addToCart(card.dataset.id, sel.value, qty);
       toast(`Added ${qty} × ${sel.value}`);
-      sel.value = ''; q.value = 1; sel.classList.remove('invalid');
+      sel.selectedIndex = 0; q.value = 1; sel.classList.remove('invalid');
     }
   });
   $('#grid').addEventListener('change', e => {
