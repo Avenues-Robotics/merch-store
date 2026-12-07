@@ -183,19 +183,6 @@
       "front": "img/hat-rainbow-outline-cap.webp"
     },
     {
-      "id": "hat-cuff-beanie",
-      "section": "hats",
-      "name": "12\" Cuff Beanie",
-      "detail": "Black",
-      "team": "All teams",
-      "number": "",
-      "color": "#ffffff",
-      "price": 25,
-      "sizeSet": "hat",
-      "upcharge": {},
-      "front": "img/hat-cuff-beanie.webp"
-    },
-    {
       "id": "hat-classic-cap",
       "section": "hats",
       "name": "Classic Unstructured Cap",
@@ -220,6 +207,32 @@
       "sizeSet": "hat",
       "upcharge": {},
       "front": "img/hat-rainbow-outline-trucker.webp"
+    },
+    {
+      "id": "hat-cuff-beanie",
+      "section": "hats",
+      "name": "12\" Cuff Beanie",
+      "detail": "Black",
+      "team": "All teams",
+      "number": "",
+      "color": "#ffffff",
+      "price": 25,
+      "sizeSet": "hat",
+      "upcharge": {},
+      "front": "img/hat-cuff-beanie.webp"
+    },
+    {
+      "id": "hat-fisherman-beanie",
+      "section": "hats",
+      "name": "9\" Fisherman Beanie",
+      "detail": "Black",
+      "team": "All teams",
+      "number": "",
+      "color": "#ffffff",
+      "price": 25,
+      "sizeSet": "hat",
+      "upcharge": {},
+      "front": "img/hat-fisherman-beanie.webp"
     }
   ]
 }
